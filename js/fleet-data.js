@@ -10,96 +10,102 @@ export const CRANE_TYPES = {
     svgFile: 'img/ltm1100.svg',
     loadCharts: [
       {
-        outriggers: 100, boomLength: 13, cw: 20000,
+        outriggers: '100%', boomLength: 13, counterweight: 20000,
         entries: [
-          { r: 3, cap: 100000 }, { r: 4, cap: 80000 }, { r: 5, cap: 65000 },
-          { r: 6, cap: 55000 }, { r: 7, cap: 48000 }, { r: 8, cap: 42000 },
-          { r: 9, cap: 37000 }, { r: 10, cap: 33000 }, { r: 12, cap: 27000 }
+          { radius: 3, maxLoad: 100000 }, { radius: 4, maxLoad: 80000 }, { radius: 5, maxLoad: 65000 },
+          { radius: 6, maxLoad: 55000 }, { radius: 7, maxLoad: 48000 }, { radius: 8, maxLoad: 42000 },
+          { radius: 9, maxLoad: 37000 }, { radius: 10, maxLoad: 33000 }, { radius: 12, maxLoad: 27000 }
         ]
       },
       {
-        outriggers: 100, boomLength: 30, cw: 20000,
+        outriggers: '100%', boomLength: 30, counterweight: 20000,
         entries: [
-          { r: 5, cap: 60000 }, { r: 6, cap: 52000 }, { r: 7, cap: 46000 },
-          { r: 8, cap: 40000 }, { r: 10, cap: 33000 }, { r: 12, cap: 27500 },
-          { r: 14, cap: 23000 }, { r: 16, cap: 19500 }, { r: 18, cap: 17000 },
-          { r: 20, cap: 15000 }, { r: 24, cap: 11500 }, { r: 28, cap: 9000 }
+          { radius: 5, maxLoad: 60000 }, { radius: 6, maxLoad: 52000 }, { radius: 7, maxLoad: 46000 },
+          { radius: 8, maxLoad: 40000 }, { radius: 10, maxLoad: 33000 }, { radius: 12, maxLoad: 27500 },
+          { radius: 14, maxLoad: 23000 }, { radius: 16, maxLoad: 19500 }, { radius: 18, maxLoad: 17000 },
+          { radius: 20, maxLoad: 15000 }, { radius: 24, maxLoad: 11500 }, { radius: 28, maxLoad: 9000 }
         ]
       },
       {
-        outriggers: 100, boomLength: 50, cw: 20000,
+        outriggers: '100%', boomLength: 50, counterweight: 20000,
         entries: [
-          { r: 5, cap: 55000 }, { r: 7, cap: 42000 }, { r: 10, cap: 30000 },
-          { r: 12, cap: 25000 }, { r: 14, cap: 21000 }, { r: 16, cap: 18000 },
-          { r: 18, cap: 15500 }, { r: 20, cap: 13500 }, { r: 24, cap: 10500 },
-          { r: 28, cap: 8200 }, { r: 32, cap: 6500 }, { r: 36, cap: 5200 },
-          { r: 40, cap: 4200 }, { r: 44, cap: 3400 }
+          { radius: 5, maxLoad: 55000 }, { radius: 7, maxLoad: 42000 }, { radius: 10, maxLoad: 30000 },
+          { radius: 12, maxLoad: 25000 }, { radius: 14, maxLoad: 21000 }, { radius: 16, maxLoad: 18000 },
+          { radius: 18, maxLoad: 15500 }, { radius: 20, maxLoad: 13500 }, { radius: 24, maxLoad: 10500 },
+          { radius: 28, maxLoad: 8200 }, { radius: 32, maxLoad: 6500 }, { radius: 36, maxLoad: 5200 },
+          { radius: 40, maxLoad: 4200 }, { radius: 44, maxLoad: 3400 }
         ]
       },
       {
-        outriggers: 100, boomLength: 60, cw: 20000,
+        outriggers: '100%', boomLength: 60, counterweight: 20000,
         entries: [
-          { r: 7, cap: 38000 }, { r: 10, cap: 27000 }, { r: 12, cap: 22000 },
-          { r: 14, cap: 18500 }, { r: 16, cap: 15800 }, { r: 18, cap: 13500 },
-          { r: 20, cap: 11800 }, { r: 24, cap: 9000 }, { r: 28, cap: 7000 },
-          { r: 32, cap: 5600 }, { r: 36, cap: 4500 }, { r: 40, cap: 3600 },
-          { r: 44, cap: 2900 }, { r: 48, cap: 2300 }, { r: 52, cap: 1900 }
+          { radius: 7, maxLoad: 38000 }, { radius: 10, maxLoad: 27000 }, { radius: 12, maxLoad: 22000 },
+          { radius: 14, maxLoad: 18500 }, { radius: 16, maxLoad: 15800 }, { radius: 18, maxLoad: 13500 },
+          { radius: 20, maxLoad: 11800 }, { radius: 24, maxLoad: 9000 }, { radius: 28, maxLoad: 7000 },
+          { radius: 32, maxLoad: 5600 }, { radius: 36, maxLoad: 4500 }, { radius: 40, maxLoad: 3600 },
+          { radius: 44, maxLoad: 2900 }, { radius: 48, maxLoad: 2300 }, { radius: 52, maxLoad: 1900 }
         ]
       },
       {
-        outriggers: 75, boomLength: 13, cw: 20000,
+        outriggers: '75%', boomLength: 13, counterweight: 20000,
         entries: [
-          { r: 3, cap: 72000 }, { r: 4, cap: 60000 }, { r: 5, cap: 50000 },
-          { r: 6, cap: 43000 }, { r: 7, cap: 37000 }, { r: 8, cap: 32500 },
-          { r: 9, cap: 29000 }, { r: 10, cap: 26000 }
+          { radius: 3, maxLoad: 72000 }, { radius: 4, maxLoad: 60000 }, { radius: 5, maxLoad: 50000 },
+          { radius: 6, maxLoad: 43000 }, { radius: 7, maxLoad: 37000 }, { radius: 8, maxLoad: 32500 },
+          { radius: 9, maxLoad: 29000 }, { radius: 10, maxLoad: 26000 }
         ]
       },
       {
-        outriggers: 75, boomLength: 30, cw: 20000,
+        outriggers: '75%', boomLength: 30, counterweight: 20000,
         entries: [
-          { r: 5, cap: 45000 }, { r: 7, cap: 35000 }, { r: 10, cap: 25000 },
-          { r: 12, cap: 20500 }, { r: 14, cap: 17000 }, { r: 16, cap: 14500 },
-          { r: 18, cap: 12500 }, { r: 20, cap: 10800 }
+          { radius: 5, maxLoad: 45000 }, { radius: 7, maxLoad: 35000 }, { radius: 10, maxLoad: 25000 },
+          { radius: 12, maxLoad: 20500 }, { radius: 14, maxLoad: 17000 }, { radius: 16, maxLoad: 14500 },
+          { radius: 18, maxLoad: 12500 }, { radius: 20, maxLoad: 10800 }
         ]
       },
       {
-        outriggers: 75, boomLength: 50, cw: 20000,
+        outriggers: '75%', boomLength: 50, counterweight: 20000,
         entries: [
-          { r: 7, cap: 32000 }, { r: 10, cap: 22000 }, { r: 12, cap: 18000 },
-          { r: 14, cap: 15000 }, { r: 16, cap: 13000 }, { r: 18, cap: 11200 },
-          { r: 20, cap: 9800 }, { r: 24, cap: 7500 }, { r: 28, cap: 5800 },
-          { r: 32, cap: 4600 }
+          { radius: 7, maxLoad: 32000 }, { radius: 10, maxLoad: 22000 }, { radius: 12, maxLoad: 18000 },
+          { radius: 14, maxLoad: 15000 }, { radius: 16, maxLoad: 13000 }, { radius: 18, maxLoad: 11200 },
+          { radius: 20, maxLoad: 9800 }, { radius: 24, maxLoad: 7500 }, { radius: 28, maxLoad: 5800 },
+          { radius: 32, maxLoad: 4600 }
         ]
       },
       {
-        outriggers: 50, boomLength: 13, cw: 20000,
+        outriggers: '50%', boomLength: 13, counterweight: 20000,
         entries: [
-          { r: 3, cap: 55000 }, { r: 4, cap: 45000 }, { r: 5, cap: 38000 },
-          { r: 6, cap: 33000 }, { r: 7, cap: 28500 }, { r: 8, cap: 25000 }
+          { radius: 3, maxLoad: 55000 }, { radius: 4, maxLoad: 45000 }, { radius: 5, maxLoad: 38000 },
+          { radius: 6, maxLoad: 33000 }, { radius: 7, maxLoad: 28500 }, { radius: 8, maxLoad: 25000 }
         ]
       },
       {
-        outriggers: 50, boomLength: 30, cw: 20000,
+        outriggers: '50%', boomLength: 30, counterweight: 20000,
         entries: [
-          { r: 5, cap: 34000 }, { r: 7, cap: 26000 }, { r: 10, cap: 19000 },
-          { r: 12, cap: 15500 }, { r: 14, cap: 13000 }, { r: 16, cap: 11000 }
+          { radius: 5, maxLoad: 34000 }, { radius: 7, maxLoad: 26000 }, { radius: 10, maxLoad: 19000 },
+          { radius: 12, maxLoad: 15500 }, { radius: 14, maxLoad: 13000 }, { radius: 16, maxLoad: 11000 }
         ]
       }
     ],
     reductions: {
-      wind: [
-        { id: 'calm',     label: { it: 'Calmo',    en: 'Calm'     }, desc: { it: '< 20 km/h',     en: '< 20 km/h'     }, factor: 1.00 },
-        { id: 'moderate', label: { it: 'Moderato', en: 'Moderate' }, desc: { it: '20–40 km/h',    en: '20–40 km/h'    }, factor: 0.85 },
-        { id: 'strong',   label: { it: 'Forte',    en: 'Strong'   }, desc: { it: '40–60 km/h',    en: '40–60 km/h'    }, factor: 0.70 }
-      ],
-      terrain: [
-        { id: 'firm', label: { it: 'Solido/piastre',   en: 'Firm'  }, desc: { it: 'Solido/piastre',   en: 'Firm ground / pads'  }, factor: 1.00 },
-        { id: 'soft', label: { it: 'Terreno morbido',  en: 'Soft'  }, desc: { it: 'Terreno morbido',  en: 'Soft ground'         }, factor: 0.85 }
-      ]
+      wind: {
+        label: { it: 'Vento', en: 'Wind' },
+        values: [
+          { id: 'calm', factor: 1.0, label: { it: '< 20 km/h', en: '< 20 km/h' } },
+          { id: 'moderate', factor: 0.85, label: { it: '20-40 km/h', en: '20-40 km/h' } },
+          { id: 'strong', factor: 0.70, label: { it: '40-60 km/h', en: '40-60 km/h' } },
+        ],
+      },
+      terrain: {
+        label: { it: 'Terreno', en: 'Terrain' },
+        values: [
+          { id: 'firm', factor: 1.0, label: { it: 'Solido/piastre', en: 'Firm/mats' } },
+          { id: 'soft', factor: 0.85, label: { it: 'Terreno morbido', en: 'Soft ground' } },
+        ],
+      },
     },
     fleet: [
-      { plate: 'AB123CD', sn: 'LTM1100-4567', insp: '2025-01-15' },
-      { plate: 'EF456GH', sn: 'LTM1100-4890', insp: '2025-03-22' }
+      { plate: 'AB123CD', serialNumber: 'LTM1100-4567', lastInspection: '2025-01-15' },
+      { plate: 'EF456GH', serialNumber: 'LTM1100-4890', lastInspection: '2025-03-22' }
     ]
   },
 
@@ -110,76 +116,82 @@ export const CRANE_TYPES = {
     svgFile: 'img/ltm1060.svg',
     loadCharts: [
       {
-        outriggers: 100, boomLength: 11, cw: 12500,
+        outriggers: '100%', boomLength: 11, counterweight: 12500,
         entries: [
-          { r: 3, cap: 60000 }, { r: 4, cap: 50000 }, { r: 5, cap: 42000 },
-          { r: 6, cap: 36000 }, { r: 7, cap: 31000 }, { r: 8, cap: 27000 },
-          { r: 9, cap: 24000 }
+          { radius: 3, maxLoad: 60000 }, { radius: 4, maxLoad: 50000 }, { radius: 5, maxLoad: 42000 },
+          { radius: 6, maxLoad: 36000 }, { radius: 7, maxLoad: 31000 }, { radius: 8, maxLoad: 27000 },
+          { radius: 9, maxLoad: 24000 }
         ]
       },
       {
-        outriggers: 100, boomLength: 25, cw: 12500,
+        outriggers: '100%', boomLength: 25, counterweight: 12500,
         entries: [
-          { r: 4, cap: 46000 }, { r: 5, cap: 39000 }, { r: 6, cap: 34000 },
-          { r: 7, cap: 30000 }, { r: 8, cap: 26000 }, { r: 10, cap: 21000 },
-          { r: 12, cap: 17000 }, { r: 14, cap: 14000 }, { r: 16, cap: 12000 },
-          { r: 18, cap: 10000 }, { r: 20, cap: 8500 }
+          { radius: 4, maxLoad: 46000 }, { radius: 5, maxLoad: 39000 }, { radius: 6, maxLoad: 34000 },
+          { radius: 7, maxLoad: 30000 }, { radius: 8, maxLoad: 26000 }, { radius: 10, maxLoad: 21000 },
+          { radius: 12, maxLoad: 17000 }, { radius: 14, maxLoad: 14000 }, { radius: 16, maxLoad: 12000 },
+          { radius: 18, maxLoad: 10000 }, { radius: 20, maxLoad: 8500 }
         ]
       },
       {
-        outriggers: 100, boomLength: 40, cw: 12500,
+        outriggers: '100%', boomLength: 40, counterweight: 12500,
         entries: [
-          { r: 5, cap: 35000 }, { r: 7, cap: 27000 }, { r: 10, cap: 19000 },
-          { r: 12, cap: 15500 }, { r: 14, cap: 13000 }, { r: 16, cap: 11000 },
-          { r: 18, cap: 9500 }, { r: 20, cap: 8200 }, { r: 24, cap: 6200 },
-          { r: 28, cap: 4800 }, { r: 32, cap: 3700 }, { r: 36, cap: 2900 }
+          { radius: 5, maxLoad: 35000 }, { radius: 7, maxLoad: 27000 }, { radius: 10, maxLoad: 19000 },
+          { radius: 12, maxLoad: 15500 }, { radius: 14, maxLoad: 13000 }, { radius: 16, maxLoad: 11000 },
+          { radius: 18, maxLoad: 9500 }, { radius: 20, maxLoad: 8200 }, { radius: 24, maxLoad: 6200 },
+          { radius: 28, maxLoad: 4800 }, { radius: 32, maxLoad: 3700 }, { radius: 36, maxLoad: 2900 }
         ]
       },
       {
-        outriggers: 100, boomLength: 48, cw: 12500,
+        outriggers: '100%', boomLength: 48, counterweight: 12500,
         entries: [
-          { r: 7, cap: 24000 }, { r: 10, cap: 17000 }, { r: 12, cap: 14000 },
-          { r: 14, cap: 11500 }, { r: 16, cap: 9800 }, { r: 18, cap: 8500 },
-          { r: 20, cap: 7300 }, { r: 24, cap: 5600 }, { r: 28, cap: 4300 },
-          { r: 32, cap: 3400 }, { r: 36, cap: 2700 }, { r: 40, cap: 2100 }
+          { radius: 7, maxLoad: 24000 }, { radius: 10, maxLoad: 17000 }, { radius: 12, maxLoad: 14000 },
+          { radius: 14, maxLoad: 11500 }, { radius: 16, maxLoad: 9800 }, { radius: 18, maxLoad: 8500 },
+          { radius: 20, maxLoad: 7300 }, { radius: 24, maxLoad: 5600 }, { radius: 28, maxLoad: 4300 },
+          { radius: 32, maxLoad: 3400 }, { radius: 36, maxLoad: 2700 }, { radius: 40, maxLoad: 2100 }
         ]
       },
       {
-        outriggers: 75, boomLength: 11, cw: 12500,
+        outriggers: '75%', boomLength: 11, counterweight: 12500,
         entries: [
-          { r: 3, cap: 45000 }, { r: 4, cap: 38000 }, { r: 5, cap: 32000 },
-          { r: 6, cap: 27000 }, { r: 7, cap: 24000 }
+          { radius: 3, maxLoad: 45000 }, { radius: 4, maxLoad: 38000 }, { radius: 5, maxLoad: 32000 },
+          { radius: 6, maxLoad: 27000 }, { radius: 7, maxLoad: 24000 }
         ]
       },
       {
-        outriggers: 75, boomLength: 25, cw: 12500,
+        outriggers: '75%', boomLength: 25, counterweight: 12500,
         entries: [
-          { r: 5, cap: 30000 }, { r: 7, cap: 23000 }, { r: 10, cap: 16000 },
-          { r: 12, cap: 13000 }, { r: 14, cap: 10500 }, { r: 16, cap: 9000 }
+          { radius: 5, maxLoad: 30000 }, { radius: 7, maxLoad: 23000 }, { radius: 10, maxLoad: 16000 },
+          { radius: 12, maxLoad: 13000 }, { radius: 14, maxLoad: 10500 }, { radius: 16, maxLoad: 9000 }
         ]
       },
       {
-        outriggers: 75, boomLength: 40, cw: 12500,
+        outriggers: '75%', boomLength: 40, counterweight: 12500,
         entries: [
-          { r: 7, cap: 20000 }, { r: 10, cap: 14000 }, { r: 12, cap: 11500 },
-          { r: 14, cap: 9500 }, { r: 16, cap: 8000 }, { r: 18, cap: 7000 },
-          { r: 20, cap: 6000 }, { r: 24, cap: 4500 }
+          { radius: 7, maxLoad: 20000 }, { radius: 10, maxLoad: 14000 }, { radius: 12, maxLoad: 11500 },
+          { radius: 14, maxLoad: 9500 }, { radius: 16, maxLoad: 8000 }, { radius: 18, maxLoad: 7000 },
+          { radius: 20, maxLoad: 6000 }, { radius: 24, maxLoad: 4500 }
         ]
       }
     ],
     reductions: {
-      wind: [
-        { id: 'calm',     label: { it: 'Calmo',    en: 'Calm'     }, desc: { it: '< 20 km/h',     en: '< 20 km/h'     }, factor: 1.00 },
-        { id: 'moderate', label: { it: 'Moderato', en: 'Moderate' }, desc: { it: '20–40 km/h',    en: '20–40 km/h'    }, factor: 0.85 },
-        { id: 'strong',   label: { it: 'Forte',    en: 'Strong'   }, desc: { it: '40–60 km/h',    en: '40–60 km/h'    }, factor: 0.70 }
-      ],
-      terrain: [
-        { id: 'firm', label: { it: 'Solido/piastre',   en: 'Firm'  }, desc: { it: 'Solido/piastre',   en: 'Firm ground / pads'  }, factor: 1.00 },
-        { id: 'soft', label: { it: 'Terreno morbido',  en: 'Soft'  }, desc: { it: 'Terreno morbido',  en: 'Soft ground'         }, factor: 0.85 }
-      ]
+      wind: {
+        label: { it: 'Vento', en: 'Wind' },
+        values: [
+          { id: 'calm', factor: 1.0, label: { it: '< 20 km/h', en: '< 20 km/h' } },
+          { id: 'moderate', factor: 0.85, label: { it: '20-40 km/h', en: '20-40 km/h' } },
+          { id: 'strong', factor: 0.70, label: { it: '40-60 km/h', en: '40-60 km/h' } },
+        ],
+      },
+      terrain: {
+        label: { it: 'Terreno', en: 'Terrain' },
+        values: [
+          { id: 'firm', factor: 1.0, label: { it: 'Solido/piastre', en: 'Firm/mats' } },
+          { id: 'soft', factor: 0.85, label: { it: 'Terreno morbido', en: 'Soft ground' } },
+        ],
+      },
     },
     fleet: [
-      { plate: 'IJ789KL', sn: 'LTM1060-2201', insp: '2025-02-10' }
+      { plate: 'IJ789KL', serialNumber: 'LTM1060-2201', lastInspection: '2025-02-10' }
     ]
   },
 
@@ -190,85 +202,91 @@ export const CRANE_TYPES = {
     svgFile: 'img/gr1000xl.svg',
     loadCharts: [
       {
-        outriggers: 100, boomLength: 12, cw: 18200,
+        outriggers: '100%', boomLength: 12, counterweight: 18200,
         entries: [
-          { r: 3, cap: 90700 }, { r: 3.5, cap: 77100 }, { r: 4, cap: 67100 },
-          { r: 4.5, cap: 59400 }, { r: 5, cap: 53000 }, { r: 6, cap: 43500 },
-          { r: 7, cap: 36600 }, { r: 8, cap: 31200 }, { r: 9, cap: 27000 }
+          { radius: 3, maxLoad: 90700 }, { radius: 3.5, maxLoad: 77100 }, { radius: 4, maxLoad: 67100 },
+          { radius: 4.5, maxLoad: 59400 }, { radius: 5, maxLoad: 53000 }, { radius: 6, maxLoad: 43500 },
+          { radius: 7, maxLoad: 36600 }, { radius: 8, maxLoad: 31200 }, { radius: 9, maxLoad: 27000 }
         ]
       },
       {
-        outriggers: 100, boomLength: 24, cw: 18200,
+        outriggers: '100%', boomLength: 24, counterweight: 18200,
         entries: [
-          { r: 4.5, cap: 52000 }, { r: 5, cap: 47500 }, { r: 6, cap: 40000 },
-          { r: 7, cap: 34500 }, { r: 8, cap: 30000 }, { r: 10, cap: 23500 },
-          { r: 12, cap: 19000 }, { r: 14, cap: 15500 }, { r: 16, cap: 13000 },
-          { r: 18, cap: 11000 }, { r: 20, cap: 9500 }
+          { radius: 4.5, maxLoad: 52000 }, { radius: 5, maxLoad: 47500 }, { radius: 6, maxLoad: 40000 },
+          { radius: 7, maxLoad: 34500 }, { radius: 8, maxLoad: 30000 }, { radius: 10, maxLoad: 23500 },
+          { radius: 12, maxLoad: 19000 }, { radius: 14, maxLoad: 15500 }, { radius: 16, maxLoad: 13000 },
+          { radius: 18, maxLoad: 11000 }, { radius: 20, maxLoad: 9500 }
         ]
       },
       {
-        outriggers: 100, boomLength: 36, cw: 18200,
+        outriggers: '100%', boomLength: 36, counterweight: 18200,
         entries: [
-          { r: 5, cap: 42000 }, { r: 7, cap: 31000 }, { r: 10, cap: 21500 },
-          { r: 12, cap: 17500 }, { r: 14, cap: 14500 }, { r: 16, cap: 12000 },
-          { r: 18, cap: 10200 }, { r: 20, cap: 8800 }, { r: 24, cap: 6600 },
-          { r: 28, cap: 5000 }, { r: 32, cap: 3900 }
+          { radius: 5, maxLoad: 42000 }, { radius: 7, maxLoad: 31000 }, { radius: 10, maxLoad: 21500 },
+          { radius: 12, maxLoad: 17500 }, { radius: 14, maxLoad: 14500 }, { radius: 16, maxLoad: 12000 },
+          { radius: 18, maxLoad: 10200 }, { radius: 20, maxLoad: 8800 }, { radius: 24, maxLoad: 6600 },
+          { radius: 28, maxLoad: 5000 }, { radius: 32, maxLoad: 3900 }
         ]
       },
       {
-        outriggers: 100, boomLength: 47, cw: 18200,
+        outriggers: '100%', boomLength: 47, counterweight: 18200,
         entries: [
-          { r: 7, cap: 27000 }, { r: 10, cap: 19000 }, { r: 12, cap: 15500 },
-          { r: 14, cap: 13000 }, { r: 16, cap: 10800 }, { r: 18, cap: 9200 },
-          { r: 20, cap: 8000 }, { r: 24, cap: 6000 }, { r: 28, cap: 4600 },
-          { r: 32, cap: 3600 }, { r: 36, cap: 2800 }, { r: 40, cap: 2200 }
+          { radius: 7, maxLoad: 27000 }, { radius: 10, maxLoad: 19000 }, { radius: 12, maxLoad: 15500 },
+          { radius: 14, maxLoad: 13000 }, { radius: 16, maxLoad: 10800 }, { radius: 18, maxLoad: 9200 },
+          { radius: 20, maxLoad: 8000 }, { radius: 24, maxLoad: 6000 }, { radius: 28, maxLoad: 4600 },
+          { radius: 32, maxLoad: 3600 }, { radius: 36, maxLoad: 2800 }, { radius: 40, maxLoad: 2200 }
         ]
       },
       {
-        outriggers: 75, boomLength: 12, cw: 18200,
+        outriggers: '75%', boomLength: 12, counterweight: 18200,
         entries: [
-          { r: 3, cap: 68000 }, { r: 4, cap: 50000 }, { r: 5, cap: 40000 },
-          { r: 6, cap: 33000 }, { r: 7, cap: 27500 }, { r: 8, cap: 23500 }
+          { radius: 3, maxLoad: 68000 }, { radius: 4, maxLoad: 50000 }, { radius: 5, maxLoad: 40000 },
+          { radius: 6, maxLoad: 33000 }, { radius: 7, maxLoad: 27500 }, { radius: 8, maxLoad: 23500 }
         ]
       },
       {
-        outriggers: 75, boomLength: 24, cw: 18200,
+        outriggers: '75%', boomLength: 24, counterweight: 18200,
         entries: [
-          { r: 5, cap: 36000 }, { r: 7, cap: 26000 }, { r: 10, cap: 18000 },
-          { r: 12, cap: 14500 }, { r: 14, cap: 12000 }, { r: 16, cap: 10000 },
-          { r: 18, cap: 8500 }
+          { radius: 5, maxLoad: 36000 }, { radius: 7, maxLoad: 26000 }, { radius: 10, maxLoad: 18000 },
+          { radius: 12, maxLoad: 14500 }, { radius: 14, maxLoad: 12000 }, { radius: 16, maxLoad: 10000 },
+          { radius: 18, maxLoad: 8500 }
         ]
       },
       {
-        outriggers: 75, boomLength: 36, cw: 18200,
+        outriggers: '75%', boomLength: 36, counterweight: 18200,
         entries: [
-          { r: 7, cap: 23000 }, { r: 10, cap: 16000 }, { r: 12, cap: 13000 },
-          { r: 14, cap: 10800 }, { r: 16, cap: 9000 }, { r: 18, cap: 7600 },
-          { r: 20, cap: 6500 }, { r: 24, cap: 4800 }
+          { radius: 7, maxLoad: 23000 }, { radius: 10, maxLoad: 16000 }, { radius: 12, maxLoad: 13000 },
+          { radius: 14, maxLoad: 10800 }, { radius: 16, maxLoad: 9000 }, { radius: 18, maxLoad: 7600 },
+          { radius: 20, maxLoad: 6500 }, { radius: 24, maxLoad: 4800 }
         ]
       },
       {
-        outriggers: 0, boomLength: 12, cw: 18200,
+        outriggers: '0%', boomLength: 12, counterweight: 18200,
         entries: [
-          { r: 3, cap: 36000 }, { r: 4, cap: 28000 }, { r: 5, cap: 22500 },
-          { r: 6, cap: 18500 }, { r: 7, cap: 15500 }
+          { radius: 3, maxLoad: 36000 }, { radius: 4, maxLoad: 28000 }, { radius: 5, maxLoad: 22500 },
+          { radius: 6, maxLoad: 18500 }, { radius: 7, maxLoad: 15500 }
         ]
       }
     ],
     reductions: {
-      wind: [
-        { id: 'calm',     label: { it: 'Calmo',    en: 'Calm'     }, desc: { it: '< 20 km/h',     en: '< 20 km/h'     }, factor: 1.00 },
-        { id: 'moderate', label: { it: 'Moderato', en: 'Moderate' }, desc: { it: '20–40 km/h',    en: '20–40 km/h'    }, factor: 0.85 },
-        { id: 'strong',   label: { it: 'Forte',    en: 'Strong'   }, desc: { it: '40–60 km/h',    en: '40–60 km/h'    }, factor: 0.70 }
-      ],
-      terrain: [
-        { id: 'firm', label: { it: 'Solido/piastre',   en: 'Firm'  }, desc: { it: 'Solido/piastre',   en: 'Firm ground / pads'  }, factor: 1.00 },
-        { id: 'soft', label: { it: 'Terreno morbido',  en: 'Soft'  }, desc: { it: 'Terreno morbido',  en: 'Soft ground'         }, factor: 0.85 }
-      ]
+      wind: {
+        label: { it: 'Vento', en: 'Wind' },
+        values: [
+          { id: 'calm', factor: 1.0, label: { it: '< 20 km/h', en: '< 20 km/h' } },
+          { id: 'moderate', factor: 0.85, label: { it: '20-40 km/h', en: '20-40 km/h' } },
+          { id: 'strong', factor: 0.70, label: { it: '40-60 km/h', en: '40-60 km/h' } },
+        ],
+      },
+      terrain: {
+        label: { it: 'Terreno', en: 'Terrain' },
+        values: [
+          { id: 'firm', factor: 1.0, label: { it: 'Solido/piastre', en: 'Firm/mats' } },
+          { id: 'soft', factor: 0.85, label: { it: 'Terreno morbido', en: 'Soft ground' } },
+        ],
+      },
     },
     fleet: [
-      { plate: 'MN012OP', sn: 'GR1000-7801', insp: '2024-11-20' },
-      { plate: 'QR345ST', sn: 'GR1000-7802', insp: '2025-02-28' }
+      { plate: 'MN012OP', serialNumber: 'GR1000-7801', lastInspection: '2024-11-20' },
+      { plate: 'QR345ST', serialNumber: 'GR1000-7802', lastInspection: '2025-02-28' }
     ]
   }
 };

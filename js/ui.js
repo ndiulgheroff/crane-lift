@@ -50,14 +50,6 @@ function utilizationClass(pct) {
   return 'status-ok';
 }
 
-// --- Helpers: normalize entries from fleet-data format {r, cap} to chart format {radius, maxLoad} ---
-function normalizeEntries(entries) {
-  if (!entries || entries.length === 0) return [];
-  // fleet-data uses {r, cap}; load-chart and calculator expect {radius, maxLoad}
-  if (entries[0].radius !== undefined) return entries;
-  return entries.map(e => ({ radius: e.r, maxLoad: e.cap }));
-}
-
 // --- Render: Type Selector ---
 function renderTypeSelector() {
   typeSelector.innerHTML = '';
@@ -78,9 +70,8 @@ function renderFleetList() {
   for (const unit of selectedType.fleet) {
     const card = document.createElement('div');
     card.className = 'fleet-card' + (selectedAircraft === unit ? ' active' : '');
-    // fleet-data uses unit.sn and unit.insp
-    const serialNumber = unit.sn || unit.serialNumber || '—';
-    const lastInspection = unit.insp || unit.lastInspection || '—';
+    const serialNumber = unit.serialNumber || '—';
+    const lastInspection = unit.lastInspection || '—';
     card.innerHTML = `
       <div class="fleet-plate">${unit.plate}</div>
       <div class="fleet-serial">${serialNumber}</div>
@@ -95,9 +86,9 @@ function renderFleetList() {
 function renderConfigDropdowns() {
   if (!selectedType) return;
 
-  // Outriggers
+  // Outriggers — values are strings like '100%'
   const outriggers = getAvailableOutriggers(selectedType);
-  const currentOutrigger = parseFloat(selectOutriggers.value);
+  const currentOutrigger = selectOutriggers.value;
   selectOutriggers.innerHTML = '';
   for (const o of outriggers) {
     const opt = document.createElement('option');
@@ -112,18 +103,18 @@ function renderConfigDropdowns() {
   // Boom lengths (depends on outrigger selection)
   updateBoomLengths();
 
-  // Wind — reductions.wind is an array
+  // Wind — reductions.wind is an object with a .values array
   selectWind.innerHTML = '';
-  for (const w of selectedType.reductions.wind) {
+  for (const w of selectedType.reductions.wind.values) {
     const opt = document.createElement('option');
     opt.value = w.factor;
     opt.textContent = tLabel(w.label);
     selectWind.appendChild(opt);
   }
 
-  // Terrain — reductions.terrain is an array
+  // Terrain — reductions.terrain is an object with a .values array
   selectTerrain.innerHTML = '';
-  for (const ter of selectedType.reductions.terrain) {
+  for (const ter of selectedType.reductions.terrain.values) {
     const opt = document.createElement('option');
     opt.value = ter.factor;
     opt.textContent = tLabel(ter.label);
@@ -132,7 +123,7 @@ function renderConfigDropdowns() {
 }
 
 function updateBoomLengths() {
-  const outrigger = parseFloat(selectOutriggers.value);
+  const outrigger = selectOutriggers.value;
   const boomLengths = getAvailableBoomLengths(selectedType, outrigger);
   const currentBoom = parseFloat(selectBoomLength.value);
   selectBoomLength.innerHTML = '';
@@ -151,11 +142,10 @@ function updateBoomLengths() {
 function updateCounterweight() {
   const chart = findLoadChart(
     selectedType,
-    parseFloat(selectOutriggers.value),
+    selectOutriggers.value,
     parseFloat(selectBoomLength.value)
   );
-  // fleet-data uses chart.cw for counterweight
-  const cw = chart ? (chart.cw !== undefined ? chart.cw : chart.counterweight) : null;
+  const cw = chart ? chart.counterweight : null;
   displayCounterweight.textContent = cw != null ? `${fmt(cw)} kg` : '—';
 }
 
@@ -185,18 +175,9 @@ function recalculate() {
   const riggingWeight = parseFloat(inputRiggingWeight.value) || 0;
   const workingRadius = parseFloat(inputWorkingRadius.value) || 0;
   const boomLength = parseFloat(selectBoomLength.value) || 0;
-  const outriggers = parseFloat(selectOutriggers.value) || 0;
+  const outriggers = selectOutriggers.value;
   const windFactor = parseFloat(selectWind.value) || 1.0;
   const terrainFactor = parseFloat(selectTerrain.value) || 1.0;
-
-  // Normalize entries so calculator can use {radius, maxLoad}
-  const typeWithNormalizedCharts = {
-    ...selectedType,
-    loadCharts: selectedType.loadCharts.map(c => ({
-      ...c,
-      entries: normalizeEntries(c.entries),
-    })),
-  };
 
   const result = calculate({
     loadWeight,
@@ -204,7 +185,7 @@ function recalculate() {
     workingRadius,
     boomLength,
     outriggers,
-    craneType: typeWithNormalizedCharts,
+    craneType: selectedType,
     windFactor,
     terrainFactor,
   });
@@ -251,7 +232,7 @@ function recalculate() {
   const chart = findLoadChart(selectedType, outriggers, boomLength);
   if (chart) {
     lastChartOpts = {
-      entries: normalizeEntries(chart.entries),
+      entries: chart.entries,
       workingRadius,
       totalLift: result.totalLift,
       effectiveCapacity: result.effectiveCapacity,
@@ -307,18 +288,18 @@ document.getElementById('lang-en').addEventListener('click', () => {
 document.getElementById('btn-print').addEventListener('click', () => {
   if (!selectedType || !lastCalcResult) return;
 
-  const windOpt = selectedType.reductions.wind.find(
+  const windOpt = selectedType.reductions.wind.values.find(
     w => w.factor === parseFloat(selectWind.value)
   );
-  const terrainOpt = selectedType.reductions.terrain.find(
+  const terrainOpt = selectedType.reductions.terrain.values.find(
     ter => ter.factor === parseFloat(selectTerrain.value)
   );
   const chart = findLoadChart(
     selectedType,
-    parseFloat(selectOutriggers.value),
+    selectOutriggers.value,
     parseFloat(selectBoomLength.value)
   );
-  const cw = chart ? (chart.cw !== undefined ? chart.cw : chart.counterweight) : null;
+  const cw = chart ? chart.counterweight : null;
 
   printLiftPlan({
     craneType: selectedType,
