@@ -141,7 +141,7 @@ export const CRANE_TYPES = {
 ### Key Design Decisions
 
 - **Approach B (array of table objects)**: each `loadCharts` entry is self-contained with its own metadata. Maps 1:1 to a page in the manufacturer's manual. Adding dimensions (e.g., counterweight variants) means adding a field to filter on.
-- **Available options derived from data**: boom lengths, outrigger percentages, and counterweight values are extracted from `loadCharts` entries — no separate configuration needed.
+- **Available options derived from data**: boom lengths, outrigger percentages, and counterweight values are extracted from `loadCharts` entries — no separate configuration needed. When the user changes outrigger %, the boom length dropdown repopulates with values available for that outrigger setting. If the previously selected boom length is not available, it resets to the first available value.
 - **Labels are bilingual objects**: `{ it: '...', en: '...' }` throughout.
 - **Separate tables per outrigger %**: each outrigger setting has its own complete load chart (accurate to real manufacturer tables, not approximated with reduction factors).
 
