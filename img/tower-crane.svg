@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 600 700" fill="none">
+
+  <!-- Base / Foundation -->
+  <rect x="340" y="660" width="80" height="16" rx="2" fill="#666"/>
+  <rect x="330" y="650" width="100" height="14" rx="2" fill="#777"/>
+
+  <!-- Tower / Mast — lattice structure -->
+  <g stroke="#888" stroke-width="2">
+    <!-- Left vertical -->
+    <line x1="355" y1="650" x2="355" y2="140"/>
+    <!-- Right vertical -->
+    <line x1="405" y1="650" x2="405" y2="140"/>
+    <!-- Horizontal rungs -->
+    <line x1="355" y1="620" x2="405" y2="620"/>
+    <line x1="355" y1="590" x2="405" y2="590"/>
+    <line x1="355" y1="560" x2="405" y2="560"/>
+    <line x1="355" y1="530" x2="405" y2="530"/>
+    <line x1="355" y1="500" x2="405" y2="500"/>
+    <line x1="355" y1="470" x2="405" y2="470"/>
+    <line x1="355" y1="440" x2="405" y2="440"/>
+    <line x1="355" y1="410" x2="405" y2="410"/>
+    <line x1="355" y1="380" x2="405" y2="380"/>
+    <line x1="355" y1="350" x2="405" y2="350"/>
+    <line x1="355" y1="320" x2="405" y2="320"/>
+    <line x1="355" y1="290" x2="405" y2="290"/>
+    <line x1="355" y1="260" x2="405" y2="260"/>
+    <line x1="355" y1="230" x2="405" y2="230"/>
+    <line x1="355" y1="200" x2="405" y2="200"/>
+    <line x1="355" y1="170" x2="405" y2="170"/>
+    <!-- Cross bracing -->
+    <line x1="355" y1="650" x2="405" y2="620"/>
+    <line x1="405" y1="650" x2="355" y2="620"/>
+    <line x1="355" y1="620" x2="405" y2="590"/>
+    <line x1="405" y1="620" x2="355" y2="590"/>
+    <line x1="355" y1="590" x2="405" y2="560"/>
+    <line x1="405" y1="590" x2="355" y2="560"/>
+    <line x1="355" y1="560" x2="405" y2="530"/>
+    <line x1="405" y1="560" x2="355" y2="530"/>
+    <line x1="355" y1="530" x2="405" y2="500"/>
+    <line x1="405" y1="530" x2="355" y2="500"/>
+    <line x1="355" y1="500" x2="405" y2="470"/>
+    <line x1="405" y1="500" x2="355" y2="470"/>
+    <line x1="355" y1="470" x2="405" y2="440"/>
+    <line x1="405" y1="470" x2="355" y2="440"/>
+    <line x1="355" y1="440" x2="405" y2="410"/>
+    <line x1="405" y1="440" x2="355" y2="410"/>
+    <line x1="355" y1="410" x2="405" y2="380"/>
+    <line x1="405" y1="410" x2="355" y2="380"/>
+    <line x1="355" y1="380" x2="405" y2="350"/>
+    <line x1="405" y1="380" x2="355" y2="350"/>
+    <line x1="355" y1="350" x2="405" y2="320"/>
+    <line x1="405" y1="350" x2="355" y2="320"/>
+    <line x1="355" y1="320" x2="405" y2="290"/>
+    <line x1="405" y1="320" x2="355" y2="290"/>
+    <line x1="355" y1="290" x2="405" y2="260"/>
+    <line x1="405" y1="290" x2="355" y2="260"/>
+    <line x1="355" y1="260" x2="405" y2="230"/>
+    <line x1="405" y1="260" x2="355" y2="230"/>
+    <line x1="355" y1="230" x2="405" y2="200"/>
+    <line x1="405" y1="230" x2="355" y2="200"/>
+    <line x1="355" y1="200" x2="405" y2="170"/>
+    <line x1="405" y1="200" x2="355" y2="170"/>
+  </g>
+
+  <!-- Slew platform / Turntable -->
+  <rect x="345" y="138" width="70" height="16" rx="2" fill="#777"/>
+
+  <!-- Operator cab -->
+  <rect x="395" y="110" width="30" height="30" rx="3" fill="#777"/>
+  <rect x="399" y="114" width="10" height="10" rx="1" fill="#555"/>
+  <rect x="413" y="114" width="8" height="10" rx="1" fill="#555"/>
+
+  <!-- Tower top cap -->
+  <rect x="358" y="130" width="44" height="12" rx="2" fill="#888"/>
+
+  <!-- Top peak / A-frame -->
+  <polygon points="380,60 370,130 390,130" fill="#888"/>
+
+  <!-- Main jib (horizontal boom to the left) -->
+  <g stroke="#888" stroke-width="1.5">
+    <!-- Top chord -->
+    <line x1="40" y1="128" x2="380" y2="128"/>
+    <!-- Bottom chord -->
+    <line x1="40" y1="142" x2="380" y2="142"/>
+    <!-- Verticals -->
+    <line x1="60" y1="128" x2="60" y2="142"/>
+    <line x1="80" y1="128" x2="80" y2="142"/>
+    <line x1="100" y1="128" x2="100" y2="142"/>
+    <line x1="120" y1="128" x2="120" y2="142"/>
+    <line x1="140" y1="128" x2="140" y2="142"/>
+    <line x1="160" y1="128" x2="160" y2="142"/>
+    <line x1="180" y1="128" x2="180" y2="142"/>
+    <line x1="200" y1="128" x2="200" y2="142"/>
+    <line x1="220" y1="128" x2="220" y2="142"/>
+    <line x1="240" y1="128" x2="240" y2="142"/>
+    <line x1="260" y1="128" x2="260" y2="142"/>
+    <line x1="280" y1="128" x2="280" y2="142"/>
+    <line x1="300" y1="128" x2="300" y2="142"/>
+    <line x1="320" y1="128" x2="320" y2="142"/>
+    <line x1="340" y1="128" x2="340" y2="142"/>
+    <line x1="360" y1="128" x2="360" y2="142"/>
+    <!-- Cross bracing -->
+    <line x1="40" y1="128" x2="60" y2="142"/>
+    <line x1="60" y1="128" x2="80" y2="142"/>
+    <line x1="80" y1="128" x2="100" y2="142"/>
+    <line x1="100" y1="128" x2="120" y2="142"/>
+    <line x1="120" y1="128" x2="140" y2="142"/>
+    <line x1="140" y1="128" x2="160" y2="142"/>
+    <line x1="160" y1="128" x2="180" y2="142"/>
+    <line x1="180" y1="128" x2="200" y2="142"/>
+    <line x1="200" y1="128" x2="220" y2="142"/>
+    <line x1="220" y1="128" x2="240" y2="142"/>
+    <line x1="240" y1="128" x2="260" y2="142"/>
+    <line x1="260" y1="128" x2="280" y2="142"/>
+    <line x1="280" y1="128" x2="300" y2="142"/>
+    <line x1="300" y1="128" x2="320" y2="142"/>
+    <line x1="320" y1="128" x2="340" y2="142"/>
+    <line x1="340" y1="128" x2="360" y2="142"/>
+  </g>
+
+  <!-- Jib tip -->
+  <circle cx="42" cy="135" r="4" fill="#999"/>
+
+  <!-- Counter-jib (short arm to the right) -->
+  <g stroke="#888" stroke-width="1.5">
+    <line x1="380" y1="128" x2="500" y2="128"/>
+    <line x1="380" y1="142" x2="500" y2="142"/>
+    <line x1="420" y1="128" x2="420" y2="142"/>
+    <line x1="450" y1="128" x2="450" y2="142"/>
+    <line x1="480" y1="128" x2="480" y2="142"/>
+    <line x1="400" y1="128" x2="420" y2="142"/>
+    <line x1="420" y1="128" x2="450" y2="142"/>
+    <line x1="450" y1="128" x2="480" y2="142"/>
+  </g>
+
+  <!-- Counterweight blocks -->
+  <rect x="475" y="142" width="30" height="25" rx="2" fill="#777"/>
+  <rect x="480" y="148" width="20" height="6" rx="1" fill="#666"/>
+
+  <!-- Pendant lines (cables from peak to jib tip) -->
+  <line x1="380" y1="60" x2="42" y2="128" stroke="#999" stroke-width="1"/>
+  <!-- Pendant to counter-jib -->
+  <line x1="380" y1="60" x2="500" y2="128" stroke="#999" stroke-width="1"/>
+
+  <!-- Trolley (on the jib) -->
+  <rect x="140" y="142" width="16" height="8" rx="1" fill="#999"/>
+  <circle cx="144" cy="152" r="2" fill="#aaa"/>
+  <circle cx="152" cy="152" r="2" fill="#aaa"/>
+
+  <!-- Hook cable (from trolley down) -->
+  <line x1="148" y1="150" x2="148" y2="520" stroke="#999" stroke-width="1.5"/>
+
+  <!-- Hook block -->
+  <rect x="140" y="516" width="16" height="10" rx="2" fill="#888"/>
+  <path d="M144 526 Q148 534 152 526" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Load (steel beams) -->
+  <g fill="#777" stroke="#666" stroke-width="0.5">
+    <rect x="120" y="538" width="56" height="10" rx="2"/>
+    <rect x="124" y="548" width="48" height="10" rx="2"/>
+    <rect x="128" y="558" width="40" height="10" rx="2"/>
+  </g>
+
+  <!-- Ground line -->
+  <line x1="0" y1="670" x2="600" y2="670" stroke="#555" stroke-width="1"/>
+
+  <!-- Dimension labels -->
+  <g id="dim-radius" font-family="sans-serif">
+    <text id="dim-radius-label" x="300" y="695" font-size="16" fill="#4FC3F7" text-anchor="middle" font-weight="600"></text>
+  </g>
+
+  <g id="dim-height" font-family="sans-serif">
+    <text id="dim-height-label" x="540" y="400" font-size="16" fill="#81C784" text-anchor="start" font-weight="600"></text>
+  </g>
+</svg>
