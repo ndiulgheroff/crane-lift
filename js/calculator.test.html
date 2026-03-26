@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator Tests</title>
+  <style>
+    body { font-family: monospace; background: #1a1a2e; color: #e0e0e0; padding: 20px; }
+    .pass { color: #4CAF50; }
+    .fail { color: #f44336; }
+    h2 { color: #2196F3; }
+    pre { background: #2a2a4a; padding: 10px; border-radius: 4px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Calculator Tests</h1>
+  <div id="results"></div>
+
+  <script type="module">
+    import { calculate } from './calculator.js';
+    import { CRANE_TYPES, findLoadChart } from './fleet-data.js';
+
+    const results = document.getElementById('results');
+    let passed = 0;
+    let failed = 0;
+
+    function assert(condition, message, details) {
+      if (condition) {
+        passed++;
+        results.innerHTML += `<div class="pass">PASS: ${message}</div>`;
+      } else {
+        failed++;
+        results.innerHTML += `<div class="fail">FAIL: ${message}</div>`;
+        if (details) results.innerHTML += `<pre>${details}</pre>`;
+      }
+    }
+
+    function approx(a, b, tolerance = 1) {
+      return Math.abs(a - b) <= tolerance;
+    }
+
+    // --- Test 1: Standard lift within limits ---
+    const ltm1100 = CRANE_TYPES.LIEBHERR_LTM1100;
+    const r1 = calculate({
+      loadWeight: 20000, riggingWeight: 500, workingRadius: 10,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r1.totalLift === 20500, 'T1: totalLift = 20500', `Got: ${r1.totalLift}`);
+    assert(r1.maxCapacity === 30000, 'T1: maxCapacity = 30000 at r=10, boom=50', `Got: ${r1.maxCapacity}`);
+    assert(r1.effectiveCapacity === 30000, 'T1: effectiveCapacity = 30000 (no reductions)', `Got: ${r1.effectiveCapacity}`);
+    assert(approx(r1.utilization, 68.3, 0.1), 'T1: utilization ~68.3%', `Got: ${r1.utilization}`);
+    assert(r1.margin === 9500, 'T1: margin = 9500', `Got: ${r1.margin}`);
+    assert(r1.isWithinLimits === true, 'T1: isWithinLimits = true');
+    assert(r1.warnings.length === 0, 'T1: no warnings', `Got: ${JSON.stringify(r1.warnings)}`);
+
+    // --- Test 2: Overload ---
+    const r2 = calculate({
+      loadWeight: 28000, riggingWeight: 3000, workingRadius: 10,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r2.totalLift === 31000, 'T2: totalLift = 31000');
+    assert(r2.isWithinLimits === false, 'T2: overload detected');
+    assert(r2.warnings.includes('OVERLOAD'), 'T2: OVERLOAD warning', `Got: ${JSON.stringify(r2.warnings)}`);
+    assert(r2.margin === -1000, 'T2: margin = -1000', `Got: ${r2.margin}`);
+
+    // --- Test 3: Interpolation ---
+    const r3 = calculate({
+      loadWeight: 10000, riggingWeight: 500, workingRadius: 11,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r3.maxCapacity === 27500, 'T3: interpolated maxCapacity = 27500 at r=11', `Got: ${r3.maxCapacity}`);
+
+    // --- Test 4: Radius too far ---
+    const r4 = calculate({
+      loadWeight: 1000, riggingWeight: 100, workingRadius: 50,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r4.warnings.includes('RADIUS_TOO_FAR'), 'T4: RADIUS_TOO_FAR at r=50 (max=44)', `Got: ${JSON.stringify(r4.warnings)}`);
+    assert(r4.maxCapacity === 0, 'T4: maxCapacity = 0 when out of range', `Got: ${r4.maxCapacity}`);
+
+    // --- Test 5: Radius too close ---
+    const r5 = calculate({
+      loadWeight: 1000, riggingWeight: 100, workingRadius: 2,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r5.warnings.includes('RADIUS_TOO_CLOSE'), 'T5: RADIUS_TOO_CLOSE at r=2 (min=5)', `Got: ${JSON.stringify(r5.warnings)}`);
+
+    // --- Test 6: Wind + terrain reductions ---
+    const r6 = calculate({
+      loadWeight: 10000, riggingWeight: 500, workingRadius: 10,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 0.85, terrainFactor: 0.85,
+    });
+    assert(approx(r6.effectiveCapacity, 21675), 'T6: effectiveCapacity = 21675 with reductions', `Got: ${r6.effectiveCapacity}`);
+    assert(approx(r6.utilization, 48.4, 0.1), 'T6: utilization ~48.4%', `Got: ${r6.utilization}`);
+
+    // --- Test 7: No matching table ---
+    const r7 = calculate({
+      loadWeight: 1000, riggingWeight: 100, workingRadius: 10,
+      boomLength: 99, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r7.warnings.includes('NO_TABLE_MATCH'), 'T7: NO_TABLE_MATCH for boom=99', `Got: ${JSON.stringify(r7.warnings)}`);
+
+    // --- Test 8: Exact radius point ---
+    const r8 = calculate({
+      loadWeight: 15000, riggingWeight: 500, workingRadius: 14,
+      boomLength: 50, outriggers: '100%', craneType: ltm1100,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r8.maxCapacity === 21000, 'T8: exact point maxCapacity = 21000 at r=14', `Got: ${r8.maxCapacity}`);
+
+    // --- Test 9: Tadano ---
+    const gr1000 = CRANE_TYPES.TADANO_GR1000XL;
+    const r9 = calculate({
+      loadWeight: 15000, riggingWeight: 500, workingRadius: 10,
+      boomLength: 36, outriggers: '100%', craneType: gr1000,
+      windFactor: 1.0, terrainFactor: 1.0,
+    });
+    assert(r9.maxCapacity === 21500, 'T9: Tadano maxCapacity = 21500 at r=10, boom=36', `Got: ${r9.maxCapacity}`);
+    assert(r9.isWithinLimits === true, 'T9: Tadano within limits');
+
+    // --- Summary ---
+    results.innerHTML += `<h2>Results: ${passed} passed, ${failed} failed</h2>`;
+    document.title = failed === 0 ? 'PASS — Calculator Tests' : `FAIL (${failed}) — Calculator Tests`;
+  </script>
+</body>
+</html>
