@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <!-- Ground -->
+  <rect x="0" y="355" width="600" height="45" fill="#2a2a3a"/>
+  <line x1="0" y1="355" x2="600" y2="355" stroke="#555" stroke-width="1.5"/>
+
+  <!-- Outrigger beams -->
+  <rect x="60" y="310" width="8" height="48" fill="#666" rx="1"/>
+  <rect x="42" y="350" width="44" height="8" rx="2" fill="#777"/>
+  <rect x="38" y="354" width="52" height="5" rx="1" fill="#888"/>
+
+  <rect x="302" y="310" width="8" height="48" fill="#666" rx="1"/>
+  <rect x="284" y="350" width="44" height="8" rx="2" fill="#777"/>
+  <rect x="280" y="354" width="52" height="5" rx="1" fill="#888"/>
+
+  <!-- Chassis / Carrier -->
+  <rect x="72" y="298" width="228" height="20" rx="4" fill="#4a4a5a"/>
+  <rect x="68" y="302" width="236" height="14" rx="3" fill="#3a3a4a"/>
+
+  <!-- Wheels (4 axles) -->
+  <g>
+    <!-- Axle 1 -->
+    <rect x="92" y="316" width="24" height="6" rx="1" fill="#3a3a4a"/>
+    <circle cx="104" cy="334" r="16" fill="#444"/>
+    <circle cx="104" cy="334" r="11" fill="#333"/>
+    <circle cx="104" cy="334" r="4" fill="#555"/>
+    <!-- Axle 2 -->
+    <rect x="130" y="316" width="24" height="6" rx="1" fill="#3a3a4a"/>
+    <circle cx="142" cy="334" r="16" fill="#444"/>
+    <circle cx="142" cy="334" r="11" fill="#333"/>
+    <circle cx="142" cy="334" r="4" fill="#555"/>
+    <!-- Axle 3 -->
+    <rect x="220" y="316" width="24" height="6" rx="1" fill="#3a3a4a"/>
+    <circle cx="232" cy="334" r="16" fill="#444"/>
+    <circle cx="232" cy="334" r="11" fill="#333"/>
+    <circle cx="232" cy="334" r="4" fill="#555"/>
+    <!-- Axle 4 -->
+    <rect x="258" y="316" width="24" height="6" rx="1" fill="#3a3a4a"/>
+    <circle cx="270" cy="334" r="16" fill="#444"/>
+    <circle cx="270" cy="334" r="11" fill="#333"/>
+    <circle cx="270" cy="334" r="4" fill="#555"/>
+  </g>
+
+  <!-- Superstructure -->
+  <rect x="120" y="258" width="140" height="42" rx="5" fill="#4a4a5a"/>
+
+  <!-- Counterweight -->
+  <rect x="122" y="262" width="52" height="34" rx="4" fill="#5a5a6a"/>
+  <rect x="126" y="268" width="44" height="10" rx="2" fill="#6a6a7a"/>
+  <text x="148" y="292" font-size="9" fill="#999" text-anchor="middle" font-family="sans-serif">CW</text>
+
+  <!-- Cab -->
+  <rect x="222" y="248" width="38" height="34" rx="3" fill="#4a4a5a"/>
+  <rect x="226" y="252" width="14" height="14" rx="2" fill="#334"/>
+  <rect x="243" y="252" width="12" height="14" rx="2" fill="#334"/>
+  <!-- Cab roof -->
+  <rect x="220" y="244" width="42" height="6" rx="2" fill="#555"/>
+
+  <!-- Slew ring -->
+  <circle cx="185" cy="278" r="10" fill="#555" stroke="#666" stroke-width="2"/>
+  <circle cx="185" cy="278" r="4" fill="#444"/>
+
+  <!-- Boom - telescopic, angled upward at ~45 degrees -->
+  <g>
+    <!-- Main boom section -->
+    <rect x="185" y="130" width="280" height="14" rx="3" fill="#E8A020" transform="rotate(30 185 278)"/>
+    <!-- Boom second section (darker stripe) -->
+    <rect x="185" y="134" width="280" height="6" rx="1" fill="#D4911A" transform="rotate(30 185 278)"/>
+
+    <!-- Boom lattice pattern -->
+    <g stroke="#C0850F" stroke-width="0.8" transform="rotate(30 185 278)">
+      <line x1="200" y1="131" x2="216" y2="143"/>
+      <line x1="216" y1="131" x2="200" y2="143"/>
+      <line x1="224" y1="131" x2="240" y2="143"/>
+      <line x1="240" y1="131" x2="224" y2="143"/>
+      <line x1="248" y1="131" x2="264" y2="143"/>
+      <line x1="264" y1="131" x2="248" y2="143"/>
+      <line x1="272" y1="131" x2="288" y2="143"/>
+      <line x1="288" y1="131" x2="272" y2="143"/>
+      <line x1="296" y1="131" x2="312" y2="143"/>
+      <line x1="312" y1="131" x2="296" y2="143"/>
+      <line x1="320" y1="131" x2="336" y2="143"/>
+      <line x1="336" y1="131" x2="320" y2="143"/>
+      <line x1="344" y1="131" x2="360" y2="143"/>
+      <line x1="360" y1="131" x2="344" y2="143"/>
+      <line x1="368" y1="131" x2="384" y2="143"/>
+      <line x1="384" y1="131" x2="368" y2="143"/>
+      <line x1="392" y1="131" x2="408" y2="143"/>
+      <line x1="408" y1="131" x2="392" y2="143"/>
+      <line x1="416" y1="131" x2="432" y2="143"/>
+      <line x1="432" y1="131" x2="416" y2="143"/>
+      <line x1="440" y1="131" x2="456" y2="143"/>
+      <line x1="456" y1="131" x2="440" y2="143"/>
+    </g>
+
+    <!-- Boom tip sheave -->
+    <circle cx="465" cy="137" r="5" fill="#D4911A" stroke="#B8800A" stroke-width="1.5" transform="rotate(30 185 278)"/>
+  </g>
+
+  <!-- Hook cable (vertical from approximate boom tip position) -->
+  <line x1="420" y1="100" x2="420" y2="330" stroke="#999" stroke-width="1.5" stroke-dasharray="none"/>
+
+  <!-- Hook block -->
+  <rect x="412" y="326" width="16" height="10" rx="2" fill="#777"/>
+  <rect x="414" y="332" width="12" height="4" rx="1" fill="#888"/>
+  <path d="M416 336 Q420 344 424 336" stroke="#777" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Dimension placeholders (will be populated by JS) -->
+  <g id="dim-radius" font-family="sans-serif">
+    <!-- Radius dimension line: from crane center to hook -->
+    <line x1="185" y1="375" x2="420" y2="375" stroke="#4FC3F7" stroke-width="1" stroke-dasharray="4 3"/>
+    <polygon points="185,375 191,372 191,378" fill="#4FC3F7"/>
+    <polygon points="420,375 414,372 414,378" fill="#4FC3F7"/>
+    <text id="dim-radius-label" x="302" y="390" font-size="13" fill="#4FC3F7" text-anchor="middle" font-weight="600"></text>
+  </g>
+
+  <g id="dim-height" font-family="sans-serif">
+    <!-- Height dimension line: from ground to boom tip level -->
+    <line x1="440" y1="355" x2="440" y2="100" stroke="#81C784" stroke-width="1" stroke-dasharray="4 3"/>
+    <polygon points="440,355 437,349 443,349" fill="#81C784"/>
+    <polygon points="440,100 437,106 443,106" fill="#81C784"/>
+    <text id="dim-height-label" x="455" y="228" font-size="13" fill="#81C784" text-anchor="start" font-weight="600"></text>
+  </g>
+</svg>
