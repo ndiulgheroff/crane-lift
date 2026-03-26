@@ -158,7 +158,7 @@ function selectCraneType(key) {
   renderTypeSelector();
   renderFleetList();
   renderConfigDropdowns();
-  loadCraneSvg(craneViewContainer);
+  loadCraneSvg(craneViewContainer, selectedType.svgFile);
   recalculate();
 }
 

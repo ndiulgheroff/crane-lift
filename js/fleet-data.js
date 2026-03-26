@@ -288,7 +288,227 @@ export const CRANE_TYPES = {
       { plate: 'MN012OP', serialNumber: 'GR1000-7801', lastInspection: '2024-11-20' },
       { plate: 'QR345ST', serialNumber: 'GR1000-7802', lastInspection: '2025-02-28' }
     ]
-  }
+  },
+
+  // === TOWER CRANES ===
+
+  LIEBHERR_EC_B_6: {
+    id: 'ECB6',
+    label: { it: 'Liebherr 172 EC-B 6', en: 'Liebherr 172 EC-B 6' },
+    maxBoomLength: 55,
+    svgFile: 'img/tower-crane.svg',
+
+    loadCharts: [
+      // Tower cranes use "freestanding" instead of outrigger %
+      // boomLength here = jib length configuration
+      {
+        outriggers: 'Freestanding',
+        boomLength: 55,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 6000 },
+          { radius: 5, maxLoad: 6000 },
+          { radius: 10, maxLoad: 5200 },
+          { radius: 15, maxLoad: 3700 },
+          { radius: 20, maxLoad: 2800 },
+          { radius: 25, maxLoad: 2250 },
+          { radius: 30, maxLoad: 1900 },
+          { radius: 35, maxLoad: 1600 },
+          { radius: 40, maxLoad: 1400 },
+          { radius: 45, maxLoad: 1250 },
+          { radius: 50, maxLoad: 1100 },
+          { radius: 55, maxLoad: 1000 },
+        ],
+      },
+      {
+        outriggers: 'Freestanding',
+        boomLength: 50,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 6000 },
+          { radius: 5, maxLoad: 6000 },
+          { radius: 10, maxLoad: 5500 },
+          { radius: 15, maxLoad: 4000 },
+          { radius: 20, maxLoad: 3100 },
+          { radius: 25, maxLoad: 2500 },
+          { radius: 30, maxLoad: 2100 },
+          { radius: 35, maxLoad: 1800 },
+          { radius: 40, maxLoad: 1550 },
+          { radius: 45, maxLoad: 1350 },
+          { radius: 50, maxLoad: 1200 },
+        ],
+      },
+      {
+        outriggers: 'Freestanding',
+        boomLength: 45,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 6000 },
+          { radius: 5, maxLoad: 6000 },
+          { radius: 10, maxLoad: 5800 },
+          { radius: 15, maxLoad: 4400 },
+          { radius: 20, maxLoad: 3400 },
+          { radius: 25, maxLoad: 2800 },
+          { radius: 30, maxLoad: 2350 },
+          { radius: 35, maxLoad: 2000 },
+          { radius: 40, maxLoad: 1750 },
+          { radius: 45, maxLoad: 1550 },
+        ],
+      },
+      {
+        outriggers: 'Anchored',
+        boomLength: 55,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 6000 },
+          { radius: 5, maxLoad: 6000 },
+          { radius: 10, maxLoad: 5400 },
+          { radius: 15, maxLoad: 3900 },
+          { radius: 20, maxLoad: 3000 },
+          { radius: 25, maxLoad: 2400 },
+          { radius: 30, maxLoad: 2050 },
+          { radius: 35, maxLoad: 1750 },
+          { radius: 40, maxLoad: 1500 },
+          { radius: 45, maxLoad: 1350 },
+          { radius: 50, maxLoad: 1200 },
+          { radius: 55, maxLoad: 1100 },
+        ],
+      },
+    ],
+
+    reductions: {
+      wind: {
+        label: { it: 'Vento', en: 'Wind' },
+        values: [
+          { id: 'calm', factor: 1.0, label: { it: '< 20 km/h', en: '< 20 km/h' } },
+          { id: 'moderate', factor: 0.85, label: { it: '20-40 km/h', en: '20-40 km/h' } },
+          { id: 'strong', factor: 0.70, label: { it: '40-60 km/h', en: '40-60 km/h' } },
+        ],
+      },
+      terrain: {
+        label: { it: 'Terreno', en: 'Terrain' },
+        values: [
+          { id: 'firm', factor: 1.0, label: { it: 'Solido/piastre', en: 'Firm/mats' } },
+          { id: 'soft', factor: 0.85, label: { it: 'Terreno morbido', en: 'Soft ground' } },
+        ],
+      },
+    },
+
+    fleet: [
+      { plate: 'TC-001', serialNumber: 'ECB6-11205', lastInspection: '2025-01-20' },
+    ],
+  },
+
+  POTAIN_MDT_219: {
+    id: 'MDT219',
+    label: { it: 'Potain MDT 219', en: 'Potain MDT 219' },
+    maxBoomLength: 65,
+    svgFile: 'img/tower-crane.svg',
+
+    loadCharts: [
+      {
+        outriggers: 'Freestanding',
+        boomLength: 65,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 10000 },
+          { radius: 5, maxLoad: 10000 },
+          { radius: 10, maxLoad: 7800 },
+          { radius: 15, maxLoad: 5500 },
+          { radius: 20, maxLoad: 4200 },
+          { radius: 25, maxLoad: 3400 },
+          { radius: 30, maxLoad: 2850 },
+          { radius: 35, maxLoad: 2450 },
+          { radius: 40, maxLoad: 2100 },
+          { radius: 45, maxLoad: 1850 },
+          { radius: 50, maxLoad: 1650 },
+          { radius: 55, maxLoad: 1450 },
+          { radius: 60, maxLoad: 1300 },
+          { radius: 65, maxLoad: 1200 },
+        ],
+      },
+      {
+        outriggers: 'Freestanding',
+        boomLength: 55,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 10000 },
+          { radius: 5, maxLoad: 10000 },
+          { radius: 10, maxLoad: 8500 },
+          { radius: 15, maxLoad: 6200 },
+          { radius: 20, maxLoad: 4800 },
+          { radius: 25, maxLoad: 3900 },
+          { radius: 30, maxLoad: 3300 },
+          { radius: 35, maxLoad: 2800 },
+          { radius: 40, maxLoad: 2450 },
+          { radius: 45, maxLoad: 2150 },
+          { radius: 50, maxLoad: 1900 },
+          { radius: 55, maxLoad: 1700 },
+        ],
+      },
+      {
+        outriggers: 'Freestanding',
+        boomLength: 45,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 10000 },
+          { radius: 5, maxLoad: 10000 },
+          { radius: 10, maxLoad: 9200 },
+          { radius: 15, maxLoad: 7000 },
+          { radius: 20, maxLoad: 5500 },
+          { radius: 25, maxLoad: 4500 },
+          { radius: 30, maxLoad: 3800 },
+          { radius: 35, maxLoad: 3300 },
+          { radius: 40, maxLoad: 2900 },
+          { radius: 45, maxLoad: 2550 },
+        ],
+      },
+      {
+        outriggers: 'Anchored',
+        boomLength: 65,
+        counterweight: 0,
+        entries: [
+          { radius: 3, maxLoad: 10000 },
+          { radius: 5, maxLoad: 10000 },
+          { radius: 10, maxLoad: 8200 },
+          { radius: 15, maxLoad: 5800 },
+          { radius: 20, maxLoad: 4500 },
+          { radius: 25, maxLoad: 3700 },
+          { radius: 30, maxLoad: 3100 },
+          { radius: 35, maxLoad: 2650 },
+          { radius: 40, maxLoad: 2300 },
+          { radius: 45, maxLoad: 2000 },
+          { radius: 50, maxLoad: 1800 },
+          { radius: 55, maxLoad: 1600 },
+          { radius: 60, maxLoad: 1450 },
+          { radius: 65, maxLoad: 1300 },
+        ],
+      },
+    ],
+
+    reductions: {
+      wind: {
+        label: { it: 'Vento', en: 'Wind' },
+        values: [
+          { id: 'calm', factor: 1.0, label: { it: '< 20 km/h', en: '< 20 km/h' } },
+          { id: 'moderate', factor: 0.85, label: { it: '20-40 km/h', en: '20-40 km/h' } },
+          { id: 'strong', factor: 0.70, label: { it: '40-60 km/h', en: '40-60 km/h' } },
+        ],
+      },
+      terrain: {
+        label: { it: 'Terreno', en: 'Terrain' },
+        values: [
+          { id: 'firm', factor: 1.0, label: { it: 'Solido/piastre', en: 'Firm/mats' } },
+          { id: 'soft', factor: 0.85, label: { it: 'Terreno morbido', en: 'Soft ground' } },
+        ],
+      },
+    },
+
+    fleet: [
+      { plate: 'TC-010', serialNumber: 'MDT219-5501', lastInspection: '2024-12-15' },
+      { plate: 'TC-011', serialNumber: 'MDT219-5502', lastInspection: '2025-03-01' },
+    ],
+  },
 };
 
 export function getAvailableOutriggers(craneType) {
