@@ -7,7 +7,7 @@ export const CRANE_TYPES = {
     id: 'LTM1100',
     label: { it: 'Liebherr LTM 1100-4.2', en: 'Liebherr LTM 1100-4.2' },
     maxBoomLength: 60,
-    svgFile: 'img/ltm1100.svg',
+    svgFile: 'img/crane.svg',
     loadCharts: [
       {
         outriggers: '100%', boomLength: 13, counterweight: 20000,
@@ -113,7 +113,7 @@ export const CRANE_TYPES = {
     id: 'LTM1060',
     label: { it: 'Liebherr LTM 1060-3.1', en: 'Liebherr LTM 1060-3.1' },
     maxBoomLength: 48,
-    svgFile: 'img/ltm1060.svg',
+    svgFile: 'img/crane.svg',
     loadCharts: [
       {
         outriggers: '100%', boomLength: 11, counterweight: 12500,
@@ -199,7 +199,7 @@ export const CRANE_TYPES = {
     id: 'GR1000XL',
     label: { it: 'Tadano GR-1000XL', en: 'Tadano GR-1000XL' },
     maxBoomLength: 47,
-    svgFile: 'img/gr1000xl.svg',
+    svgFile: 'img/crane.svg',
     loadCharts: [
       {
         outriggers: '100%', boomLength: 12, counterweight: 18200,
