@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crane Lift Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <h1 data-i18n="app_title">Pianificatore Sollevamenti</h1>
+    <div class="topbar-actions">
+      <div class="lang-toggle">
+        <button id="lang-it" class="lang-btn active">IT</button>
+        <button id="lang-en" class="lang-btn">EN</button>
+      </div>
+      <button id="btn-print" class="btn-print" data-i18n="btn_print">Stampa</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <!-- Left Panel -->
+    <div class="panel-left">
+      <section class="section">
+        <h3 data-i18n="crane_type">Tipo Gru</h3>
+        <div id="type-selector" class="type-selector"></div>
+      </section>
+
+      <section class="section">
+        <h3 data-i18n="fleet">Flotta</h3>
+        <div id="fleet-list" class="fleet-list"></div>
+      </section>
+
+      <section class="section">
+        <h3 data-i18n="lift_info">Info Sollevamento</h3>
+        <div class="form-group">
+          <label data-i18n="operator">Operatore</label>
+          <input type="text" id="input-operator" class="form-input">
+        </div>
+        <div class="form-group">
+          <label data-i18n="supervisor">Responsabile</label>
+          <input type="text" id="input-supervisor" class="form-input">
+        </div>
+        <div class="form-group">
+          <label data-i18n="date">Data</label>
+          <input type="date" id="input-date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label data-i18n="site">Cantiere</label>
+          <input type="text" id="input-site" class="form-input">
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 data-i18n="configuration">Configurazione</h3>
+        <div class="form-group">
+          <label data-i18n="outriggers">Stabilizzatori</label>
+          <select id="select-outriggers" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="boom_length">Lunghezza braccio</label>
+          <select id="select-boom-length" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="counterweight">Contrappeso</label>
+          <span id="display-counterweight" class="display-value">—</span>
+        </div>
+        <div class="form-group">
+          <label data-i18n="wind">Vento</label>
+          <select id="select-wind" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="terrain">Terreno</label>
+          <select id="select-terrain" class="form-select"></select>
+        </div>
+      </section>
+    </div>
+
+    <!-- Center Panel -->
+    <div class="panel-center">
+      <section class="section">
+        <h3 data-i18n="crane_view">Vista Gru</h3>
+        <div id="crane-view-container" class="crane-view-container"></div>
+      </section>
+
+      <section class="section">
+        <h3 data-i18n="calc_table">Calcolo</h3>
+        <table class="calc-table">
+          <tbody>
+            <tr>
+              <td data-i18n="load_weight">Peso carico</td>
+              <td class="calc-value"><input type="number" id="input-load-weight" class="calc-input" min="0" step="100" value="0"> <span class="unit">kg</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="rigging_weight">Peso imbracatura/gancio</td>
+              <td class="calc-value"><input type="number" id="input-rigging-weight" class="calc-input" min="0" step="50" value="0"> <span class="unit">kg</span></td>
+            </tr>
+            <tr class="calc-row-bold">
+              <td data-i18n="total_lift">Peso totale sollevamento</td>
+              <td class="calc-value"><span id="display-total-lift">0</span> <span class="unit">kg</span></td>
+            </tr>
+            <tr class="calc-row-separator">
+              <td data-i18n="working_radius">Raggio di lavoro</td>
+              <td class="calc-value"><input type="number" id="input-working-radius" class="calc-input" min="0" step="0.5" value="0"> <span class="unit">m</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="hook_height">Altezza sotto gancio</td>
+              <td class="calc-value"><input type="number" id="input-hook-height" class="calc-input" min="0" step="0.5" value="0"> <span class="unit">m</span></td>
+            </tr>
+            <tr class="calc-row-separator">
+              <td data-i18n="max_capacity">Capacità massima</td>
+              <td class="calc-value calc-auto"><span id="display-max-capacity">—</span> <span class="unit">kg</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="reduction_factor">Fattore riduzione</td>
+              <td class="calc-value calc-auto"><span id="display-reduction">—</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="effective_capacity">Capacità effettiva</td>
+              <td class="calc-value calc-auto"><span id="display-effective-capacity">—</span> <span class="unit">kg</span></td>
+            </tr>
+            <tr class="calc-row-bold">
+              <td data-i18n="utilization">Utilizzo</td>
+              <td class="calc-value calc-auto"><span id="display-utilization">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="panel-right">
+      <div id="warning-banner" class="warning-banner hidden"></div>
+
+      <section class="section">
+        <h3 data-i18n="results">Risultati</h3>
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-label" data-i18n="max_capacity">Capacità massima</div>
+            <div class="result-value" id="card-max-capacity">—</div>
+            <div class="result-unit">kg</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label" data-i18n="total_lift">Peso totale</div>
+            <div class="result-value" id="card-total-lift">—</div>
+            <div class="result-unit">kg</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label" data-i18n="utilization">Utilizzo</div>
+            <div class="result-value" id="card-utilization">—</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label" data-i18n="margin">Margine</div>
+            <div class="result-value" id="card-margin">—</div>
+            <div class="result-unit">kg</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 data-i18n="load_chart">Diagramma di Carico</h3>
+        <div class="chart-container">
+          <canvas id="load-chart-canvas"></canvas>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Print-only section (hidden on screen) -->
+  <div class="print-only" id="print-section">
+    <div class="print-header">
+      <h1 data-i18n="lift_plan">PIANO DI SOLLEVAMENTO</h1>
+      <div class="print-meta">
+        <span data-i18n="plan_number">Piano N°</span> <span id="print-plan-number"></span>
+        | <span data-i18n="date">Data</span>: <span id="print-date"></span>
+        | <span data-i18n="site">Cantiere</span>: <span id="print-site"></span>
+      </div>
+    </div>
+    <div class="print-body">
+      <div class="print-crane-info">
+        <h3 data-i18n="crane_info">Informazioni Gru</h3>
+        <div id="print-crane-details"></div>
+      </div>
+      <div class="print-two-col">
+        <div class="print-config">
+          <h3 data-i18n="configuration">Configurazione</h3>
+          <div id="print-config-details"></div>
+        </div>
+        <div class="print-load">
+          <h3 data-i18n="load_data">Dati Carico</h3>
+          <div id="print-load-details"></div>
+        </div>
+      </div>
+      <div class="print-result">
+        <h3 data-i18n="result">Risultato</h3>
+        <div id="print-result-details"></div>
+      </div>
+      <div class="print-chart">
+        <canvas id="print-chart-canvas"></canvas>
+      </div>
+      <div class="print-signatures">
+        <h3 data-i18n="signatures">Firme</h3>
+        <div class="signature-lines">
+          <div class="signature-line">
+            <span data-i18n="operator">Operatore</span>: __________________ <span data-i18n="date">Data</span>: __________
+          </div>
+          <div class="signature-line">
+            <span data-i18n="supervisor">Responsabile</span>: __________________ <span data-i18n="date">Data</span>: __________
+          </div>
+          <div class="signature-line">
+            <span data-i18n="safety_officer">Responsabile sicurezza</span>: __________________ <span data-i18n="date">Data</span>: __________
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
